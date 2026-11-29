@@ -36,7 +36,7 @@
     {% endif %}
 
     <h2>Create a warehouse</h2>
-    <form action="{{ url_for('create_warehouse') }}" method="post">
+    <form action="{{ url_for('warehouse.create_warehouse') }}" method="post">
       <label>Name <input name="name" required></label>
       <label>Capacity <input name="capacity" type="number" min="0" step="any" required></label>
       <button type="submit">Create warehouse</button>
@@ -44,7 +44,7 @@
 
     {% if warehouses %}
       <h2>Add products</h2>
-      <form action="{{ url_for('add_products') }}" method="post">
+      <form action="{{ url_for('warehouse.add_products') }}" method="post">
         <label>Warehouse
           <select name="warehouse" required>
             {% for name in warehouses %}
@@ -57,7 +57,7 @@
       </form>
 
       <h2>Remove products</h2>
-      <form action="{{ url_for('remove_products') }}" method="post">
+      <form action="{{ url_for('warehouse.remove_products') }}" method="post">
         <label>Warehouse
           <select name="warehouse" required>
             {% for name in warehouses %}

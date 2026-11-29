@@ -5,12 +5,12 @@
 
 ## Running the warehouse app
 
-Install the project dependencies with `uv sync`, then start the web app from the
-`src` directory:
+Install the project dependencies with `uv sync`, then start the web app from
+the `src` directory:
 
 ```sh
 cd src
-uv run flask --app app run
+uv run flask --app app:application run
 ```
 
 Open the address printed by Flask (usually http://127.0.0.1:5000). Use the
