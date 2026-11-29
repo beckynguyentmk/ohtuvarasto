@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Warehouse inventory</title>
+  </head>
+  <body>
+    <h1>Warehouse inventory</h1>
+
+    {% if message %}
+      <p role="alert">{{ message }}</p>
+    {% endif %}
+
+    <h2>Warehouses</h2>
+    {% if warehouses %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Capacity</th>
+            <th>Current inventory</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for name, warehouse in warehouses.items() %}
+            <tr>
+              <td>{{ name }}</td>
+              <td>{{ warehouse.tilavuus }}</td>
+              <td>{{ warehouse.saldo }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No warehouses created yet.</p>
+    {% endif %}
+
+    <h2>Create a warehouse</h2>
+    <form action="{{ url_for('warehouse.create_warehouse') }}" method="post">
+      <label>Name <input name="name" required></label>
+      <label>Capacity <input name="capacity" type="number" min="0" step="any" required></label>
+      <button type="submit">Create warehouse</button>
+    </form>
+
+    {% if warehouses %}
+      <h2>Add products</h2>
+      <form action="{{ url_for('warehouse.add_products') }}" method="post">
+        <label>Warehouse
+          <select name="warehouse" required>
+            {% for name in warehouses %}
+              <option value="{{ name }}">{{ name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Amount <input name="amount" type="number" min="0" step="any" required></label>
+        <button type="submit">Add</button>
+      </form>
+
+      <h2>Remove products</h2>
+      <form action="{{ url_for('warehouse.remove_products') }}" method="post">
+        <label>Warehouse
+          <select name="warehouse" required>
+            {% for name in warehouses %}
+              <option value="{{ name }}">{{ name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Amount <input name="amount" type="number" min="0" step="any" required></label>
+        <button type="submit">Remove</button>
+      </form>
+    {% endif %}
+  </body>
+</html>
